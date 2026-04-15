@@ -1,0 +1,11 @@
+[
+  {
+    "id": "demo-1776154216367",
+    "firstName": "Pankaj",
+    "lastName": "Sharma",
+    "email": "pankaj123@gmail.com",
+    "phone": "9050012341",
+    "isAdmin": false,
+    "password": "Pankaj123@"
+  }
+]

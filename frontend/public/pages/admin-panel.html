@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Banking Management System</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>BankPro Admin</h1>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#admin-dashboard" class="nav-item active" data-page="admin-dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#admin-users" class="nav-item" data-page="admin-users">
+                    <span class="icon">👥</span> Users
+                </a>
+                <a href="#admin-accounts" class="nav-item" data-page="admin-accounts">
+                    <span class="icon">💳</span> Accounts
+                </a>
+                <a href="#admin-transactions" class="nav-item" data-page="admin-transactions">
+                    <span class="icon">💸</span> Transactions
+                </a>
+                <a href="#admin-loans" class="nav-item" data-page="admin-loans">
+                    <span class="icon">📋</span> Loans
+                </a>
+                <a href="#admin-kyc" class="nav-item" data-page="admin-kyc">
+                    <span class="icon">📄</span> KYC Verification
+                </a>
+                <a href="#admin-reports" class="nav-item" data-page="admin-reports">
+                    <span class="icon">📈</span> Reports
+                </a>
+                <a href="#admin-audit" class="nav-item" data-page="admin-audit">
+                    <span class="icon">🔍</span> Audit Logs
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-secondary btn-block">Logout</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <h2 id="pageTitle">Admin Dashboard</h2>
+                <div class="user-info">
+                    <span id="adminName">Admin</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <section id="adminDashboardPage" class="page active">
+                <div class="dashboard-grid">
+                    <div class="card card-stat">
+                        <h3>Total Users</h3>
+                        <p class="stat number" id="totalUsers">0</p>
+                    </div>
+
+                    <div class="card card-stat">
+                        <h3>Total Transactions</h3>
+                        <p class="stat number" id="totalTransactions">0</p>
+                    </div>
+
+                    <div class="card card-stat">
+                        <h3>Pending KYC</h3>
+                        <p class="stat number" id="pendingKYC">0</p>
+                    </div>
+
+                    <div class="card card-stat">
+                        <h3>Blocked Accounts</h3>
+                        <p class="stat number" id="blockedAccounts">0</p>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Daily Report</h3>
+                    <div id="dailyReport"></div>
+                </div>
+            </section>
+
+            <!-- Users Page -->
+            <section id="adminUsersPage" class="page">
+                <div class="page-header">
+                    <h2>Manage Users</h2>
+                    <input type="text" id="userSearchBox" placeholder="Search users..." class="search-box">
+                </div>
+
+                <table class="admin-table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Status</th>
+                            <th>KYC Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <tr><td colspan="6">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Transactions Page -->
+            <section id="adminTransactionsPage" class="page">
+                <div class="page-header">
+                    <h2>Monitor Transactions</h2>
+                </div>
+
+                <table class="admin-table" id="transactionsTable">
+                    <thead>
+                        <tr>
+                            <th>Transaction ID</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Fraud Risk</th>
+                        </tr>
+                    </thead>
+                    <tbody id="transactionsTableBody">
+                        <tr><td colspan="6">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Loans Page -->
+            <section id="adminLoansPage" class="page">
+                <div class="page-header">
+                    <h2>Manage Loans</h2>
+                </div>
+
+                <table class="admin-table" id="loansTable">
+                    <thead>
+                        <tr>
+                            <th>Loan ID</th>
+                            <th>User</th>
+                            <th>Type</th>
+                            <th>Amount</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="loansTableBody">
+                        <tr><td colspan="6">Loading...</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Accounts Page -->
+            <section id="adminAccountsPage" class="page">
+                <div class="page-header">
+                    <h2>Manage Accounts</h2>
+                </div>
+                <div class="card">
+                    <p>Accounts module is available in backend-enabled mode.</p>
+                </div>
+            </section>
+
+            <!-- KYC Page -->
+            <section id="adminKycPage" class="page">
+                <div class="page-header">
+                    <h2>KYC Verification</h2>
+                </div>
+                <div class="card">
+                    <p>KYC verification module is available in backend-enabled mode.</p>
+                </div>
+            </section>
+
+            <!-- Reports Page -->
+            <section id="adminReportsPage" class="page">
+                <div class="page-header">
+                    <h2>Reports</h2>
+                </div>
+
+                <div class="reports-container">
+                    <div class="card">
+                        <h3>Daily Report</h3>
+                        <button class="btn-primary" onclick="generateDailyReport()">Generate</button>
+                        <div id="dailyReportContent"></div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Monthly Report</h3>
+                        <button class="btn-primary" onclick="generateMonthlyReport()">Generate</button>
+                        <div id="monthlyReportContent"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Audit Logs Page -->
+            <section id="adminAuditPage" class="page">
+                <div class="page-header">
+                    <h2>Audit Logs</h2>
+                </div>
+                <div class="card">
+                    <p>Audit logs module is available in backend-enabled mode.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>

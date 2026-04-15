@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Banking Management System</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>BankPro</h1>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#dashboard" class="nav-item active" data-page="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </a>
+                <a href="#accounts" class="nav-item" data-page="accounts">
+                    <span class="icon">💳</span> Accounts
+                </a>
+                <a href="#transactions" class="nav-item" data-page="transactions">
+                    <span class="icon">💸</span> Transactions
+                </a>
+                <a href="#beneficiaries" class="nav-item" data-page="beneficiaries">
+                    <span class="icon">👥</span> Beneficiaries
+                </a>
+                <a href="#loans" class="nav-item" data-page="loans">
+                    <span class="icon">📋</span> Loans
+                </a>
+                <a href="#profile" class="nav-item" data-page="profile">
+                    <span class="icon">👤</span> Profile
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <button id="logoutBtn" class="btn-secondary btn-block">Logout</button>
+                <button id="darkModeToggle" class="btn-outline btn-block">🌙 Dark Mode</button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Top Bar -->
+            <header class="top-bar">
+                <h2 id="pageTitle">Dashboard</h2>
+                <div class="user-info">
+                    <span id="userName">User</span>
+                    <span class="notification-icon">🔔</span>
+                </div>
+            </header>
+
+            <!-- Dashboard Page -->
+            <section id="dashboardPage" class="page active">
+                <div class="dashboard-grid">
+                    <div class="card card-balance">
+                        <h3>Total Balance</h3>
+                        <p class="balance" id="totalBalance">₹0</p>
+                        <small id="lastUpdate">Last updated: --</small>
+                    </div>
+
+                    <div class="card card-stats">
+                        <h3>Quick Stats</h3>
+                        <div class="stat-item">
+                            <span class="stat-label">Accounts</span>
+                            <span class="stat-value" id="accountCount">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Transactions</span>
+                            <span class="stat-value" id="transactionCount">0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Beneficiaries</span>
+                            <span class="stat-value" id="beneficiaryCount">0</span>
+                        </div>
+                    </div>
+
+                    <div class="card card-actions">
+                        <h3>Quick Actions</h3>
+                        <button class="btn-primary btn-block" onclick="switchPage('transactions')">💸 Transfer Money</button>
+                        <button class="btn-primary btn-block" onclick="switchPage('accounts')">💳 Create Account</button>
+                        <button class="btn-primary btn-block" onclick="switchPage('loans')">📋 Apply Loan</button>
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="card">
+                    <h3>Recent Transactions</h3>
+                    <table class="transactions-table" id="recentTransactionsTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionTableBody">
+                            <tr><td colspan="4">No transactions found</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Accounts Page -->
+            <section id="accountsPage" class="page">
+                <div class="page-header">
+                    <button class="back-btn" type="button">←</button>
+                    <h2>My Accounts</h2>
+                    <button class="btn-primary" id="createAccountBtn">+ Create Account</button>
+                </div>
+
+                <div id="accountsList" class="accounts-grid">
+                    <!-- Accounts will be loaded here -->
+                </div>
+
+                <!-- Create Account Modal -->
+                <div id="accountModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2>Create New Account</h2>
+                        <form id="createAccountForm">
+                            <div class="form-group">
+                                <label for="accountType">Account Type</label>
+                                <select id="accountType" required>
+                                    <option value="savings">Savings Account</option>
+                                    <option value="current">Current Account</option>
+                                    <option value="fixed_deposit">Fixed Deposit</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn-primary">Create Account</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Transactions Page -->
+            <section id="transactionsPage" class="page">
+                <div class="page-header">
+                    <h2>Transactions</h2>
+                    <div class="filter-group">
+                        <select id="transactionTypeFilter">
+                            <option value="">All Types</option>
+                            <option value="deposit">Deposit</option>
+                            <option value="withdrawal">Withdrawal</option>
+                            <option value="transfer">Transfer</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="transactionTabs">
+                    <button class="tab-btn active" data-tab="transfer">Transfer</button>
+                    <button class="tab-btn" data-tab="deposit">Deposit</button>
+                    <button class="tab-btn" data-tab="withdraw">Withdraw</button>
+                </div>
+
+                <!-- Transfer Tab -->
+                <div id="transferTab" class="tab-content active">
+                    <div class="card">
+                        <h3>Send Money</h3>
+                        <form id="transferForm">
+                            <div class="form-group">
+                                <label for="fromAccount">From Account</label>
+                                <select id="fromAccount" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="toAccountNumber">To Account Number</label>
+                                <input type="text" id="toAccountNumber" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="transferAmount">Amount</label>
+                                <input type="number" id="transferAmount" min="1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="transferDesc">Description (Optional)</label>
+                                <input type="text" id="transferDesc">
+                            </div>
+
+                            <button type="submit" class="btn-primary">Transfer Money</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Deposit Tab -->
+                <div id="depositTab" class="tab-content">
+                    <div class="card">
+                        <h3>Deposit Money</h3>
+                        <form id="depositForm">
+                            <div class="form-group">
+                                <label for="depositAccount">Select Account</label>
+                                <select id="depositAccount" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="depositAmount">Amount</label>
+                                <input type="number" id="depositAmount" min="1" required>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Deposit</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Withdraw Tab -->
+                <div id="withdrawTab" class="tab-content">
+                    <div class="card">
+                        <h3>Withdraw Money</h3>
+                        <form id="withdrawForm">
+                            <div class="form-group">
+                                <label for="withdrawAccount">Select Account</label>
+                                <select id="withdrawAccount" required></select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="withdrawAmount">Amount</label>
+                                <input type="number" id="withdrawAmount" min="1" required>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Withdraw</button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Transaction History -->
+                <div class="card">
+                    <h3>Transaction History</h3>
+                    <table class="transactions-table" id="fullTransactionTable">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Reference</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fullTransactionTableBody">
+                            <tr><td colspan="5">No transactions found</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Beneficiaries Page -->
+            <section id="beneficiariesPage" class="page">
+                <div class="page-header">
+                    <h2>Beneficiaries</h2>
+                    <button class="btn-primary" id="addBeneficiaryBtn">+ Add Beneficiary</button>
+                </div>
+
+                <div id="beneficiariesList" class="beneficiaries-grid">
+                    <!-- Beneficiaries will be loaded here -->
+                </div>
+
+                <!-- Add Beneficiary Modal -->
+                <div id="beneficiaryModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2>Add Beneficiary</h2>
+                        <form id="addBeneficiaryForm">
+                            <div class="form-group">
+                                <label for="beneficiaryName">Beneficiary Name</label>
+                                <input type="text" id="beneficiaryName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="beneficiaryAccountNumber">Account Number</label>
+                                <input type="text" id="beneficiaryAccountNumber" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="beneficiaryIFSC">IFSC Code</label>
+                                <input type="text" id="beneficiaryIFSC" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bankName">Bank Name</label>
+                                <input type="text" id="bankName" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="relationshipType">Relationship</label>
+                                <select id="relationshipType" required>
+                                    <option value="self">Self</option>
+                                    <option value="family">Family</option>
+                                    <option value="friend">Friend</option>
+                                    <option value="business">Business</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn-primary">Add Beneficiary</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Loans Page -->
+            <section id="loansPage" class="page">
+                <div class="page-header">
+                    <h2>Loans</h2>
+                    <button class="btn-primary" id="applyLoanBtn">+ Apply for Loan</button>
+                </div>
+
+                <div id="loansList" class="loans-grid">
+                    <!-- Loans will be loaded here -->
+                </div>
+
+                <!-- Apply Loan Modal -->
+                <div id="loanModal" class="modal">
+                    <div class="modal-content">
+                        <span class="close">&times;</span>
+                        <h2>Apply for Loan</h2>
+                        <form id="applyLoanForm">
+                            <div class="form-group">
+                                <label for="loanType">Loan Type</label>
+                                <select id="loanType" required>
+                                    <option value="personal">Personal Loan</option>
+                                    <option value="home">Home Loan</option>
+                                    <option value="auto">Auto Loan</option>
+                                    <option value="education">Education Loan</option>
+                                    <option value="business">Business Loan</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="loanAmount">Loan Amount</label>
+                                <input type="number" id="loanAmount" min="10000" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="interestRate">Interest Rate (%)</label>
+                                <input type="number" id="interestRate" min="0" max="50" step="0.1" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="tenureMonths">Tenure (Months)</label>
+                                <input type="number" id="tenureMonths" min="3" max="360" required>
+                            </div>
+
+                            <div id="loanDetails" class="loan-summary"></div>
+
+                            <button type="submit" class="btn-primary">Submit Application</button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Profile Page -->
+            <section id="profilePage" class="page">
+                <div class="card">
+                    <h2>My Profile</h2>
+                    <div id="profileInfo">
+                        <!-- Profile info will be loaded here -->
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+<script src="../js/dashboard.js"></script>
+    <script src="../js/transactions.js"></script>
+</body>
+</html>

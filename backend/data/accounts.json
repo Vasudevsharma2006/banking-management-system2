@@ -1,0 +1,22 @@
+[
+  {
+    "_id": "demo_demo-1776154216367_savings",
+    "accountNumber": "12341806",
+    "accountType": "Savings Account",
+    "userId": "demo-1776154216367",
+    "balance": 7899,
+    "ifscCode": "BANK1234567",
+    "accountStatus": "active",
+    "createdAt": "2026-04-15T06:56:15.603Z"
+  },
+  {
+    "_id": "demo_admin-vashu_savings",
+    "accountNumber": "12348698",
+    "accountType": "Savings Account",
+    "userId": "admin-vashu",
+    "balance": 10000,
+    "ifscCode": "BANK1234567",
+    "accountStatus": "active",
+    "createdAt": "2026-04-15T06:56:15.603Z"
+  }
+]

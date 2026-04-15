@@ -1,0 +1,47 @@
+[
+  {
+    "_id": "tx_1776236175604",
+    "fromAccountId": "demo_demo-1776154216367_savings",
+    "toAccountId": "demo_demo-1776154216367_savings",
+    "amount": 389,
+    "transactionType": "transfer",
+    "transactionStatus": "completed",
+    "description": "jhsf",
+    "referenceId": "TX1776236175604",
+    "createdAt": "2026-04-15T06:56:15.604Z",
+    "accountId": "demo_demo-1776154216367_savings"
+  },
+  {
+    "_id": "tx_1776236175604",
+    "fromAccountId": "demo_demo-1776154216367_savings",
+    "toAccountId": "demo_demo-1776154216367_savings",
+    "amount": 389,
+    "transactionType": "transfer",
+    "transactionStatus": "completed",
+    "description": "jhsf",
+    "referenceId": "TX1776236175604",
+    "createdAt": "2026-04-15T06:56:15.604Z",
+    "accountId": "demo_demo-1776154216367_savings",
+    "type": "credit"
+  },
+  {
+    "_id": "tx_1776236200393",
+    "accountId": "demo_demo-1776154216367_savings",
+    "amount": 222,
+    "transactionType": "deposit",
+    "transactionStatus": "completed",
+    "description": "Deposit",
+    "referenceId": "DEP1776236200393",
+    "createdAt": "2026-04-15T06:56:40.393Z"
+  },
+  {
+    "_id": "tx_1776236207998",
+    "accountId": "demo_demo-1776154216367_savings",
+    "amount": 2323,
+    "transactionType": "withdrawal",
+    "transactionStatus": "completed",
+    "description": "Withdrawal",
+    "referenceId": "WD1776236207998",
+    "createdAt": "2026-04-15T06:56:47.998Z"
+  }
+]
