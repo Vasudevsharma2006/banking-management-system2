@@ -1,6 +1,9 @@
+# banking-management-system2
+>>>>>>> 9a1c5f118626e54c7e31bd4c2668d033e583295d
+=======
 # Banking Management System 🚀
 
-Real-world banking app with **full backend (Node.js/Express/MongoDB Atlas)** + **modern frontend**.
+Real-world banking app with **full backend (Node.js/Express/MongoDB Atlas)** + **modern frontend** (banking-management-system2).
 
 ## Features Implemented ✅
 - ✅ Customer KYC registration/login (JWT, OTP)
@@ -75,3 +78,7 @@ frontend/public/
 
 **Dark mode, responsive, banking UI included.**
 
+
+=======
+# banking-management-system2
+>>>>>>> 9a1c5f118626e54c7e31bd4c2668d033e583295d
